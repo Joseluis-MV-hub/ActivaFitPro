@@ -1,0 +1,199 @@
+/* ===========================================================
+   REGISTRO - Misma identidad visual oscura que el Login
+   =========================================================== */
+.registro-container {
+    width: 100%;
+    min-height: 100vh;
+    background: radial-gradient(circle at 80% 20%, #1a1a1f 0%, var(--bg-dark) 60%);
+    display: flex;
+    flex-direction: column;
+}
+
+.registro-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 50px;
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.registro-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.registro-brand-icon {
+    color: var(--accent);
+    font-size: 24px;
+}
+
+.registro-nav {
+    display: flex;
+    gap: 30px; /* Nav a la derecha, igual que en Login */
+}
+
+.registro-nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    transition: color .25s;
+}
+
+.registro-nav a:hover {
+    color: var(--accent);
+}
+
+.registro-hero {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.registro-left {
+    flex: 1;
+    min-width: 340px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.registro-right {
+    flex: 1;
+    min-width: 320px;
+    background: linear-gradient(160deg, #1a1a1f, var(--bg-dark));
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px;
+    text-align: center;
+    border-left: 1px solid var(--border-dark);
+}
+
+.registro-kicker {
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.registro-right h1 {
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.registro-right p {
+    font-size: 18px;
+    max-width: 380px;
+    color: var(--text-muted);
+}
+
+.registro-hero-img {
+    max-width: 260px;
+    width: 100%;
+    margin-top: 30px;
+    filter: drop-shadow(0 20px 30px rgba(230, 57, 70, 0.25));
+}
+
+.registro-form {
+    width: 420px;
+    max-width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-dark);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+}
+
+.registro-form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.registro-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0 14px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    background: var(--bg-panel);
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.registro-field:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.registro-field-icon {
+    color: var(--text-muted);
+}
+
+.registro-form input {
+    width: 100%;
+    padding: 13px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 15px;
+}
+
+.registro-form input::placeholder {
+    color: var(--text-muted);
+}
+
+.registro-form button {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background .25s, transform .15s;
+}
+
+.registro-form button:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+.registro-form p {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--text-muted);
+}
+
+.registro-form a {
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.registro-form a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .registro-topbar { padding: 18px 24px; }
+    .registro-right h1 { font-size: 38px; }
+}

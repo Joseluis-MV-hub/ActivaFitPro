@@ -1,0 +1,91 @@
+/* ===========================================================
+   SIDEBAR - Panel oscuro con acentos rojos (tema gimnasio)
+   =========================================================== */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: var(--bg-panel);
+    color: var(--text-light);
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-dark);
+    z-index: 10;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.sidebar-logo-icon {
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.sidebar-logo h2 {
+    letter-spacing: 2px;
+    font-size: 19px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    flex: 1;
+    padding: 15px 0;
+}
+
+.sidebar-menu a {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    border-left: 3px solid transparent;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.sidebar-menu a:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-light);
+}
+
+/* Corrección: ahora sí existe un estado visual "activo" según la ruta actual */
+.sidebar-menu a.activo {
+    background: var(--bg-card-hover);
+    color: var(--text-light);
+    border-left-color: var(--accent);
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-dark);
+}
+
+.btn-salir {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-light);
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.btn-salir:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}

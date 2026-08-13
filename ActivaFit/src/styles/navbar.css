@@ -1,0 +1,91 @@
+/* ===========================================================
+   NAVBAR interno del panel administrativo
+   =========================================================== */
+.navbar {
+    height: 70px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Logo o Marca a la izquierda */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-light);
+}
+
+.navbar-logo-icon {
+    color: var(--accent);
+    font-size: 20px;
+}
+
+/* Enlaces de navegación centrales */
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.activo {
+    color: var(--accent);
+}
+
+/* Contenedor derecho (Usuario + Botón Salir) */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.navbar-icono-usuario {
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.navbar-usuario strong {
+    color: var(--text-light);
+}
+
+/* Botón de salir minimalista */
+.btn-salir {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: color 0.25s ease;
+    padding: 5px;
+}
+
+.btn-salir:hover {
+    color: var(--accent);
+}

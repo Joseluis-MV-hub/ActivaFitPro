@@ -1,0 +1,190 @@
+/* ===============================
+   ESTILOS GENERALES DEL LAYOUT
+================================== */
+.layout-general {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--bg-dark);
+}
+
+.contenido {
+    padding: 30px 50px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    /* Capa oscura semitransparente + tu imagen de fondo */
+    background-image: linear-gradient(rgba(9, 9, 11, 0.65), rgba(9, 9, 11, 0.65)), url('../img/background-secciones.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: calc(100vh - 70px);
+}
+
+/* ===============================
+   ESTILOS DEL DASHBOARD (tema oscuro)
+================================== */
+.dashboard-contenido h2 {
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Tarjetas de resumen con efecto vidrio y transparencia */
+.tarjeta-resumen {
+    background-color: rgba(24, 24, 27, 0.72) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 20px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta-resumen.morado { border-left: 5px solid #8e44ad; }
+.tarjeta-resumen.verde { border-left: 5px solid var(--success); }
+.tarjeta-resumen.rojo { border-left: 5px solid var(--accent); }
+
+.tarjeta-resumen .icono-tarjeta {
+    font-size: 40px;
+}
+.tarjeta-resumen.morado .icono-tarjeta { color: #8e44ad; }
+.tarjeta-resumen.verde .icono-tarjeta { color: var(--success); }
+.tarjeta-resumen.rojo .icono-tarjeta { color: var(--accent); }
+
+.tarjeta-resumen h3 {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 24px;
+}
+
+.tarjeta-resumen p {
+    margin: 0;
+    color: var(--text-muted);
+    font-weight: bold;
+}
+
+/* Fila secundaria: Avisos + Clases de hoy, lado a lado */
+.dashboard-fila-secundaria {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+@media (max-width: 900px) {
+    .dashboard-fila-secundaria { grid-template-columns: 1fr; }
+}
+
+.panel-avisos,
+.panel-tabla-clases {
+    background: rgba(24, 24, 27, 0.72) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.panel-avisos h3,
+.panel-tabla-clases h3 {
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.panel-avisos ul {
+    list-style: none;
+}
+
+.panel-avisos li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+}
+
+.panel-avisos li:last-child {
+    border-bottom: none;
+}
+
+.panel-tabla-clases table {
+    margin-bottom: 15px;
+    background: rgba(15, 15, 18, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.panel-tabla-clases th, 
+.panel-tabla-clases td {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.boton-ver-mas {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background .2s, color .2s;
+}
+
+.boton-ver-mas:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Actividad Reciente con efecto vidrio y transparencia */
+.actividad-reciente {
+    margin-top: 25px;
+    background-color: rgba(24, 24, 27, 0.72) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.actividad-reciente h3 {
+    color: var(--text-light);
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+}
+
+.actividad-reciente ul {
+    list-style: none;
+}
+
+.actividad-reciente li {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.actividad-reciente li:last-child {
+    border-bottom: none;
+}
+
+.actividad-reciente li strong {
+    color: var(--text-light);
+}
+
+.actividad-reciente .fecha-actividad {
+    font-size: 12px;
+    color: var(--text-muted);
+    opacity: 0.7;
+}

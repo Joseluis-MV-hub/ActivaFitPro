@@ -1,0 +1,541 @@
+/* ===========================================================
+   ADMIN.CSS - Hoja compartida por Socios, Membresías, Pagos,
+   Clases y Reportes.
+   =========================================================== */
+
+.socios {
+    margin-left: 250px;
+    min-height: 100vh;
+    background: var(--bg-dark);
+}
+
+.contenido {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    /* Capa oscura semitransparente con opacidad reducida (0.55) para ver el fondo */
+    background-image: linear-gradient(rgba(9, 9, 11, 0.55), rgba(9, 9, 11, 0.55)), url('../img/background-secciones.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: calc(100vh - 70px);
+}
+
+.contenido h2 {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===========================================================
+   NAVBAR INTERNO (Efecto vidrio borroso / Glassmorphism)
+   =========================================================== */
+.navbar {
+    height: 70px;
+    background: rgba(15, 15, 18, 0.55) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    width: 100%;
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo o Marca a la izquierda */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-light);
+}
+
+.navbar-logo-icon {
+    color: var(--accent);
+    font-size: 20px;
+}
+
+/* Enlaces de navegación centrales */
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.activo {
+    color: var(--accent);
+}
+
+/* Contenedor derecho (Usuario + Botón Salir) */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.navbar-icono-usuario {
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.navbar-usuario strong {
+    color: var(--text-light);
+}
+
+/* Botón de salir minimalista */
+.btn-salir {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: color 0.25s ease;
+    padding: 5px;
+}
+
+.btn-salir:hover {
+    color: var(--accent);
+}
+
+/* ===========================================================
+   FORMULARIO Y TARJETAS CON TRANSPARENCIA (EFECTO VIDRIO)
+   =========================================================== */
+
+.formulario, 
+.card-seccion,
+.tabla-contenedor,
+.pagos-panel,
+table {
+    background-color: rgba(24, 24, 27, 0.72) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 25px;
+    border-radius: var(--radius, 12px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    margin-bottom: 25px;
+}
+
+.formulario h3 {
+    margin-bottom: 20px;
+    color: var(--text-light);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.grid input,
+.grid select {
+    padding: 12px;
+    border: 1px solid var(--border-dark, #27272a);
+    border-radius: 8px;
+    font-size: 15px;
+    background: rgba(15, 15, 18, 0.8);
+    color: var(--text-light);
+}
+
+.grid input::placeholder {
+    color: var(--text-muted);
+}
+
+.grid input:focus,
+.grid select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.acciones-formulario {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.guardar {
+    margin-top: 20px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    transition: background .2s, transform .15s;
+}
+
+.guardar:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+/* BUSQUEDA */
+
+.busqueda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.buscador {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+.buscador input {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 1px solid var(--border-dark, #27272a);
+    border-radius: 8px;
+    background: rgba(15, 15, 18, 0.8);
+    color: var(--text-light);
+}
+
+.buscador input::placeholder {
+    color: var(--text-muted);
+}
+
+.icono-buscar {
+    position: absolute;
+    left: 12px;
+    top: 13px;
+    color: var(--text-muted);
+}
+
+.nuevo {
+    background: var(--success);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.nuevo:hover {
+    filter: brightness(0.9);
+}
+
+/* TABLA */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    padding: 0;
+}
+
+thead {
+    background: rgba(15, 15, 18, 0.9);
+    color: var(--text-light);
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.texto-negrita {
+    font-weight: 700;
+}
+
+.texto-centrado {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 25px !important;
+}
+
+.monto-verde {
+    color: var(--success);
+    font-weight: 700;
+}
+
+/* BOTONES DE ACCIONES */
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.editar {
+    background: var(--warning);
+    border: none;
+    color: #1a1a1f;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eliminar {
+    background: var(--danger);
+    border: none;
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.editar:hover,
+.eliminar:hover {
+    filter: brightness(0.85);
+}
+
+/* ===========================================================
+   REPORTES - Tarjetas de resumen y filtros
+   =========================================================== */
+
+.contenedor-tarjetas-reporte {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    margin-bottom: 25px;
+    gap: 20px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+}
+
+.tarjeta-reporte {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 0;
+}
+
+.icono-reporte-verde {
+    font-size: 34px;
+    color: var(--success);
+}
+
+.icono-reporte-azul {
+    font-size: 34px;
+    color: var(--info);
+}
+
+.subtitulo-reporte {
+    color: var(--text-muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.texto-valor-reporte {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-light);
+}
+
+.contenedor-filtros-reporte {
+    align-items: center;
+    background-color: rgba(24, 24, 27, 0.72) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: var(--radius, 12px);
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.select-reporte {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-dark, #27272a);
+    background: rgba(15, 15, 18, 0.8);
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.boton-exportar {
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+/* ===========================================================
+   PAGOS - Secciones y pestañas
+   =========================================================== */
+
+.pagos-tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 20px;
+}
+
+.pagos-tab {
+    background: none;
+    border: none;
+    padding: 12px 6px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-muted);
+    border-bottom: 3px solid transparent;
+    transition: color .2s, border-color .2s;
+}
+
+.pagos-tab.activo {
+    color: var(--text-light);
+    border-bottom-color: var(--accent);
+}
+
+.pagos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .pagos-grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+}
+
+.pagos-panel h3 {
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.pagos-campo {
+    margin-top: 15px;
+}
+
+.pagos-campo label {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.pagos-campo select,
+.pagos-campo input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-dark, #27272a);
+    background: rgba(15, 15, 18, 0.8);
+    color: var(--text-light);
+}
+
+.pagos-boton-registrar {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: background .2s;
+}
+
+.pagos-boton-registrar:hover {
+    background: var(--accent-dark);
+}
+
+.pagos-lista-pendientes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.pagos-item-pendiente {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 15, 18, 0.6);
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pagos-item-nombre {
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.pagos-item-fecha {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.pagos-item-monto {
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.pagos-ver-todos {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    background: none;
+    border: none;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.pagos-ver-todos:hover {
+    text-decoration: underline;
+}

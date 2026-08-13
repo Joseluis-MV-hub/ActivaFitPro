@@ -1,0 +1,212 @@
+/* ===========================================================
+   LOGIN - Estilo "hero" oscuro inspirado en las referencias
+   (navbar superior + fondo completo con imagen + acento rojo)
+   =========================================================== */
+.login-container {
+    width: 100%;
+    min-height: 100vh;
+    /* Las siguientes 3 propiedades ajustan la imagen inyectada desde React */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra superior con efecto vidrio borroso (Glassmorphism) */
+.login-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 50px;
+    background: rgba(15, 15, 18, 0.55) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--text-light);
+}
+
+.login-brand-icon {
+    color: var(--accent);
+    font-size: 24px;
+}
+
+.login-nav {
+    display: flex;
+    gap: 30px; /* Nav alineado a la derecha, como en la referencia */
+}
+
+.login-nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: color .25s;
+}
+
+.login-nav a:hover {
+    color: var(--accent);
+}
+
+/* HERO */
+.login-hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 80px;
+    flex-wrap: wrap;
+}
+
+.login-hero-text {
+    flex: 1;
+    min-width: 320px;
+    position: relative;
+}
+
+.login-kicker {
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.login-hero-text h1 {
+    font-size: 75px;
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    color: var(--text-light);
+}
+
+.login-hero-text h1 span {
+    color: var(--accent);
+}
+
+.login-subtitle {
+    margin-top: 18px;
+    font-size: 24px;
+    color: var(--text-muted);
+    max-width: 480px;
+}
+
+/* FORM */
+.login-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-form {
+    width: 380px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-dark);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(1px); 
+    background: rgba(30, 30, 36, 0.85); 
+}
+
+.login-form h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.login-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0 14px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    background: var(--bg-panel);
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.login-field:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.login-field-icon {
+    color: var(--text-muted);
+}
+
+.login-form input {
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 15px;
+}
+
+.login-form input::placeholder {
+    color: var(--text-muted);
+}
+
+.login-form button {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background .25s, transform .15s;
+}
+
+.login-form button:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+.login-form p {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.login-form a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+.login-form a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .login-topbar { padding: 18px 24px; }
+    .login-hero { padding: 40px 24px; }
+    .login-hero-text h1 { font-size: 50px; }
+    .login-subtitle { font-size: 20px; }
+    .login-kicker { font-size: 16px; }
+}
